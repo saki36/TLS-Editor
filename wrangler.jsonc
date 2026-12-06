@@ -1,0 +1,11 @@
+{
+  // Static assets only — no Worker entry point (spec §11)
+  // Deploy with --env only; the bare root Worker "tls" is never used.
+  "name": "tls",
+  "compatibility_date": "2026-12-06",
+  "assets": { "directory": "./public" },
+  "env": {
+    "dev":  { "assets": { "directory": "./public" } },   // Worker: tls-dev  ← branch dev
+    "prod": { "assets": { "directory": "./public" } }    // Worker: tls-prod ← branch main
+  }
+}
